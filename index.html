@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Độ Nhạy VIP MAX - Vũ Trụ</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #050510;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ===== NỀN VŨ TRỤ ===== */
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--duration) ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.2; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.2); }
+}
+
+/* ===== HÀO QUANG BAY ===== */
+.aurora {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.aurora-wave {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.3;
+    animation: auroraFloat 12s ease-in-out infinite alternate;
+}
+
+.aurora-wave:nth-child(1) {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #00ffc3, transparent 70%);
+    top: -10%;
+    left: -20%;
+    animation-delay: 0s;
+}
+
+.aurora-wave:nth-child(2) {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #7b2ffc, transparent 70%);
+    bottom: -20%;
+    right: -10%;
+    animation-delay: -4s;
+}
+
+.aurora-wave:nth-child(3) {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, #ff6bcd, transparent 70%);
+    top: 40%;
+    left: 50%;
+    transform: translateX(-50%);
+    animation-delay: -8s;
+}
+
+.aurora-wave:nth-child(4) {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, #00aaff, transparent 70%);
+    top: 60%;
+    left: 10%;
+    animation-delay: -2s;
+}
+
+.aurora-wave:nth-child(5) {
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, #ffd700, transparent 70%);
+    top: 10%;
+    right: 5%;
+    animation-delay: -6s;
+}
+
+@keyframes auroraFloat {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 0.2; }
+    33% { transform: translate(60px, -40px) scale(1.3) rotate(10deg); opacity: 0.4; }
+    66% { transform: translate(-30px, 50px) scale(0.9) rotate(-5deg); opacity: 0.25; }
+    100% { transform: translate(40px, -30px) scale(1.1) rotate(8deg); opacity: 0.35; }
+}
+
+/* ===== HẠT BỤI VŨ TRỤ ===== */
+.cosmic-dust {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.dust {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    animation: dustDrift var(--dur) linear infinite;
+}
+
+@keyframes dustDrift {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.8; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    padding: 16px;
+    animation: containerIn 1s ease-out;
+}
+
+@keyframes containerIn {
+    from { opacity: 0; transform: scale(0.9) translateY(30px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ===== TITLE ===== */
+.title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #00ffc3, #7b2ffc, #ff6bcd, #00ffc3);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShift 4s ease-in-out infinite;
+    text-shadow: 0 0 40px rgba(0,255,195,0.3);
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.title-sub {
+    text-align: center;
+    color: rgba(255,255,255,0.4);
+    font-size: 12px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-top: -10px;
+    margin-bottom: 20px;
+    animation: pulseText 2s ease-in-out infinite;
+}
+
+@keyframes pulseText {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.9; }
+}
+
+/* ===== BOX ===== */
+.box {
+    background: rgba(10, 12, 30, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 28px 24px;
+    border-radius: 28px;
+    border: 1px solid rgba(0, 255, 195, 0.25);
+    box-shadow: 0 0 50px rgba(0, 255, 195, 0.08), inset 0 1px 0 rgba(255,255,255,0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.box::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, rgba(0,255,195,0.1), rgba(123,47,252,0.1), rgba(255,107,205,0.1));
+    z-index: -1;
+    animation: borderGlow 4s ease-in-out infinite;
+}
+
+@keyframes borderGlow {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+/* ===== INPUT ===== */
+input, select {
+    width: 100%;
+    padding: 14px 18px;
+    margin-top: 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.04);
+    color: white;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: #00ffc3;
+    box-shadow: 0 0 30px rgba(0,255,195,0.1);
+}
+
+input::placeholder {
+    color: rgba(255,255,255,0.3);
+}
+
+select option {
+    background: #0b0c1a;
+    color: white;
+}
+
+/* ===== BUTTON ===== */
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 18px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(135deg, #00ffc3, #0088ff);
+    color: #050510;
+    font-weight: 800;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transform: translateX(-100%);
+    animation: btnShine 3s infinite;
+}
+
+@keyframes btnShine {
+    0% { transform: translateX(-100%); }
+    50% { transform: translateX(100%); }
+    100% { transform: translateX(100%); }
+}
+
+button:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 40px rgba(0,255,195,0.3);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* ===== LOADING ===== */
+.loading {
+    text-align: center;
+    margin-top: 20px;
+    display: none;
+}
+
+.dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin: 0 4px;
+    background: #00ffc3;
+    border-radius: 50%;
+    animation: dotBounce 1s infinite alternate;
+    box-shadow: 0 0 20px rgba(0,255,195,0.3);
+}
+
+.dot:nth-child(2) { animation-delay: 0.2s; background: #7b2ffc; box-shadow: 0 0 20px rgba(123,47,252,0.3); }
+.dot:nth-child(3) { animation-delay: 0.4s; background: #ff6bcd; box-shadow: 0 0 20px rgba(255,107,205,0.3); }
+
+@keyframes dotBounce {
+    0% { transform: translateY(0) scale(0.8); opacity: 0.5; }
+    100% { transform: translateY(-15px) scale(1.2); opacity: 1; }
+}
+
+/* ===== RESULT ===== */
+.result {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 18px;
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(0,255,195,0.2);
+    box-shadow: 0 0 40px rgba(0,255,195,0.05);
+    display: none;
+    animation: resultIn 0.6s ease;
+    backdrop-filter: blur(10px);
+}
+
+@keyframes resultIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.result b {
+    color: #00ffc3;
+    font-size: 18px;
+}
+
+.result .highlight {
+    color: #ff6bcd;
+    font-weight: 700;
+}
+
+.result .line {
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.result .line:last-child {
+    border-bottom: none;
+}
+
+.result .label {
+    color: rgba(255,255,255,0.6);
+    font-size: 14px;
+}
+
+.result .value {
+    color: #00ffc3;
+    font-weight: 700;
+    font-size: 16px;
+    text-shadow: 0 0 20px rgba(0,255,195,0.2);
+}
+
+.result .fire {
+    color: #ff4444;
+    font-size: 20px;
+    animation: firePulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes firePulse {
+    0% { opacity: 0.7; transform: scale(0.95); }
+    100% { opacity: 1; transform: scale(1.05); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 420px) {
+    .title { font-size: 26px; }
+    .container { padding: 12px; }
+    .box { padding: 20px 16px; }
+    input, select, button { font-size: 15px; padding: 13px 16px; }
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+    width: 4px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #00ffc3;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== NỀN VŨ TRỤ ===== -->
+<div class="stars" id="stars"></div>
+<div class="aurora">
+    <div class="aurora-wave"></div>
+    <div class="aurora-wave"></div>
+    <div class="aurora-wave"></div>
+    <div class="aurora-wave"></div>
+    <div class="aurora-wave"></div>
+</div>
+<div class="cosmic-dust" id="dust"></div>
+
+<!-- ===== CONTAINER ===== -->
+<div class="container">
+    <div class="title">✦ ĐỘ NHẠY VIP ✦</div>
+    <div class="title-sub">⚡ CÀI ĐẶT TỪ CHÍ TUỆ PON ⚡</div>
+
+    <div class="box">
+        <input id="device" placeholder="🌌 Nhập tên máy (VD: iPhone 11, Galaxy S24...)" autocomplete="off">
+        
+        <select id="type">
+            <option>📱 iPhone</option>
+            <option>🤖 Android</option>
+            <option>🚀 iPad</option>
+            <option>💻 PC / Emulator</option>
+        </select>
+
+        <button onclick="run()">🚀 MỞ NHẬN ĐỘ NHẠY</button>
+
+        <div class="loading" id="loading">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <div style="color: rgba(255,255,255,0.3); margin-top: 10px; font-size: 12px;">Đang đồng bộ vũ trụ...</div>
+        </div>
+
+        <div class="result" id="result"></div>
+    </div>
+</div>
+
+<script>
+// ===== TẠO SAO =====
+function createStars() {
+    const container = document.getElementById('stars');
+    for (let i = 0; i < 200; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 3 + 1;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.setProperty('--duration', (2 + Math.random() * 4) + 's');
+        star.style.animationDelay = Math.random() * 5 + 's';
+        container.appendChild(star);
+    }
+}
+
+// ===== TẠO BỤI VŨ TRỤ =====
+function createDust() {
+    const container = document.getElementById('dust');
+    for (let i = 0; i < 30; i++) {
+        const dust = document.createElement('div');
+        dust.className = 'dust';
+        const size = Math.random() * 4 + 1;
+        dust.style.width = size + 'px';
+        dust.style.height = size + 'px';
+        dust.style.left = Math.random() * 100 + '%';
+        dust.style.setProperty('--dur', (8 + Math.random() * 15) + 's');
+        dust.style.animationDelay = Math.random() * 10 + 's';
+        dust.style.opacity = Math.random() * 0.5 + 0.1;
+        container.appendChild(dust);
+    }
+}
+
+createStars();
+createDust();
+
+// ===== HÀM RANDOM =====
+function random(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+// ===== HÀM CHÍNH =====
+function run() {
+    let device = document.getElementById("device").value || "Thiết bị bí ẩn";
+    let type = document.getElementById("type").value;
+
+    document.getElementById("result").style.display = "none";
+    document.getElementById("loading").style.display = "block";
+
+    setTimeout(() => {
+        let html = `
+        <div style="margin-bottom: 12px; font-size: 20px; color: #00ffc3; text-align: center; text-shadow: 0 0 30px rgba(0,255,195,0.2);">
+            ✦ ${device} ✦
+        </div>
+        <div style="font-size: 12px; color: rgba(255,255,255,0.3); text-align: center; margin-bottom: 16px;">
+            ${type} • ${new Date().toLocaleDateString()}
+        </div>
+        `;
+
+        const data = [
+            { label: '🎯 Tổng quát', value: random(150, 200) },
+            { label: '🔴 Red Dot', value: random(150, 200) },
+            { label: '🔭 2x Scope', value: random(150, 200) },
+            { label: '📡 4x Scope', value: random(120, 180) },
+            { label: '💀 AWM', value: random(100, 150) },
+            { label: '👁 Free Look', value: random(150, 200) },
+        ];
+
+        data.forEach(item => {
+            html += `
+            <div class="line">
+                <span class="label">${item.label}</span>
+                <span class="value">${item.value}</span>
+            </div>
+            `;
+        });
+
+        html += `
+        <div class="line" style="margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 12px;">
+            <span class="label">🔥 Nút bắn</span>
+            <span class="fire">${random(30, 70)}%</span>
+        </div>
+        <div style="text-align: center; margin-top: 14px; font-size: 11px; color: rgba(255,255,255,0.2);">
+            ⚡ Cài đặt từ vũ trụ • UCHIHA V5 ⚡
+        </div>
+        `;
+
+        document.getElementById("loading").style.display = "none";
+        let resultBox = document.getElementById("result");
+        resultBox.innerHTML = html;
+        resultBox.style.display = "block";
+
+        // Rung nhẹ hiệu ứng
+        resultBox.style.animation = 'none';
+        setTimeout(() => {
+            resultBox.style.animation = 'resultIn 0.6s ease';
+        }, 10);
+
+    }, 1500);
+}
+
+// ===== ENTER =====
+document.getElementById('device').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') run();
+});
+
+// ===== LOG =====
+console.log('🌌 ĐỘ NHẠY VIP MAX - VŨ TRỤ EDITION');
+console.log('✨ UCHIHA V5 - Chí Cường Dev');
+</script>
+</body>
+</html>
